@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f0f8ff;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px;
+        }
+        .weather-box {
+            margin-top: 20px;
+        }
+        .history {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌤 Weather App</h1>
+
+    <form method="POST">
+        <input type="text" name="city" placeholder="Enter city" required>
+        <button type="submit">Get Weather</button>
+    </form>
+
+    {% if weather %}
+    <div class="weather-box">
+        <h2>{{ weather.city }}</h2>
+        <p>Temperature: {{ weather.temperature }} °C</p>
+        <p>Condition: {{ weather.description }}</p>
+    </div>
+    {% endif %}
+
+    <div class="history">
+        <h3>Search History</h3>
+        <ul>
+            {% for row in history %}
+            <li>{{ row[0] }} - {{ row[1] }} °C ({{ row[2] }})</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</body>
+</html>
